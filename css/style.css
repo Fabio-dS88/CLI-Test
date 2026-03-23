@@ -56,18 +56,80 @@
   --color-light-darker: #1e1e36;
   --color-text-dark: #f0f0e8;
   --color-text-muted: #9a9ab0;
+  --color-text-muted-light: #8a8aa0;
 }
 
+/* Smooth transition on theme toggle */
+body,
+.section,
+.section--light,
+.section--dark,
+.nav,
+.nav--scrolled,
+.form-group input,
+.form-group textarea,
+.contact__linkedin,
+.stats__item,
+.language-item__bar,
+.quote,
+.footer {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+/* --- Light sections become dark --- */
 [data-theme="dark"] .section--light {
   color: var(--color-text-dark);
 }
 
+/* --- Section headings in light sections --- */
+[data-theme="dark"] .section--light h2 {
+  color: var(--color-text-dark);
+}
+
+/* --- About (video) section --- */
+[data-theme="dark"] .section--video .about__text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* --- About text (hardcoded #555 override) --- */
+[data-theme="dark"] .about__text {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* --- Stats items in light sections --- */
+[data-theme="dark"] .section--light .stats__item {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* --- Experience / Timeline --- */
 [data-theme="dark"] .timeline__bullets li {
   color: var(--color-text-muted);
 }
 
-[data-theme="dark"] .section--video .about__text {
-  color: rgba(255, 255, 255, 0.85);
+[data-theme="dark"] .timeline__role {
+  color: var(--color-text-dark);
+}
+
+[data-theme="dark"] .timeline__meta {
+  color: var(--color-text-muted);
+}
+
+/* --- Languages --- */
+[data-theme="dark"] .language-item h3 {
+  color: var(--color-text-dark);
+}
+
+[data-theme="dark"] .language-item__level {
+  color: var(--color-text-muted);
+}
+
+[data-theme="dark"] .language-item__bar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* --- Contact form --- */
+[data-theme="dark"] .form-group label {
+  color: var(--color-text-dark);
 }
 
 [data-theme="dark"] .form-group input,
@@ -77,15 +139,17 @@
   color: var(--color-text-dark);
 }
 
+[data-theme="dark"] .form-group input::placeholder,
+[data-theme="dark"] .form-group textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
 [data-theme="dark"] .contact__linkedin {
   border-color: rgba(255, 255, 255, 0.15);
   color: var(--color-text-dark);
 }
 
-[data-theme="dark"] .language-item__bar {
-  background: rgba(255, 255, 255, 0.1);
-}
-
+/* --- Quote --- */
 [data-theme="dark"] .quote {
   color: var(--color-text-muted);
 }
