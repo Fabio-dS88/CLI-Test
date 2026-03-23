@@ -295,6 +295,37 @@
     });
   };
 
+  // ── Video: Reduced Motion Support ──────────────────────────────────
+
+  const initAboutVideo = () => {
+    const video = document.querySelector('.about-video');
+    if (!video) return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const handleMotion = (e) => {
+      if (e.matches) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      } else {
+        if (!video.src || video.src === '') {
+          video.src = 'assets/about-bg.mp4';
+          video.load();
+        }
+        video.play().catch(() => {});
+      }
+    };
+
+    if (motionQuery.addEventListener) {
+      motionQuery.addEventListener('change', handleMotion);
+    } else if (motionQuery.addListener) {
+      motionQuery.addListener(handleMotion);
+    }
+
+    handleMotion(motionQuery);
+  };
+
   // ── Initialization ──────────────────────────────────────────────────
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -305,5 +336,6 @@
     initLanguageBars();
     initContactForm();
     initSmoothScroll();
+    initAboutVideo();
   });
 })();

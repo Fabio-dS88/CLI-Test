@@ -254,6 +254,65 @@ p {
 }
 
 /* ----------------------------------------------------------
+   Video Background (About section)
+   ---------------------------------------------------------- */
+.section--video {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-dark);
+  color: var(--color-text-light);
+}
+
+.about-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+}
+
+.about-video__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 46, 0.72);
+  z-index: 1;
+}
+
+.section--video .container {
+  position: relative;
+  z-index: 2;
+}
+
+.section--video h2::after {
+  background: var(--color-accent);
+}
+
+.section--video .about__text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.section--video .stats__item {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section--video .stats__label {
+  color: var(--color-text-muted-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-video {
+    display: none;
+  }
+}
+
+/* ----------------------------------------------------------
    Hero
    ---------------------------------------------------------- */
 .hero {
