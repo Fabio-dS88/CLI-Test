@@ -326,6 +326,41 @@ p {
   overflow: hidden;
 }
 
+.hero--video .hero__content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero--video .hero__scroll {
+  z-index: 2;
+}
+
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 0;
+}
+
+.hero-video__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 26, 46, 0.68);
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+}
+
 .hero__content {
   max-width: 800px;
   padding: var(--spacing-lg);
@@ -547,6 +582,12 @@ p {
   flex-shrink: 0;
 }
 
+.timeline__logo-link {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.timeline__logo-link:hover .timeline__logo,
 .timeline__item:hover .timeline__logo {
   opacity: 1;
 }
@@ -713,32 +754,39 @@ p {
 .contact__info {
   display: flex;
   justify-content: center;
-  gap: var(--spacing-2xl);
   margin-bottom: var(--spacing-2xl);
-  flex-wrap: wrap;
 }
 
-.contact__item {
-  text-align: center;
-}
-
-.contact__item a {
-  color: var(--color-accent);
+.contact__linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border: 1px solid var(--color-light-darker);
+  border-radius: 50px;
+  color: var(--color-text-dark);
   font-size: var(--font-size-base);
-  transition: color var(--transition-fast);
+  font-weight: 500;
+  transition: background var(--transition-base), border-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
 }
 
-.contact__item a:hover {
-  color: var(--color-accent-hover);
+.contact__linkedin:hover {
+  background: #0A66C2;
+  border-color: #0A66C2;
+  color: #fff;
+  transform: translateY(-2px);
 }
 
-.contact__item__label {
-  display: block;
-  font-size: var(--font-size-xs);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--color-text-muted);
-  margin-bottom: var(--spacing-xs);
+.contact__linkedin-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #0A66C2;
+  transition: color var(--transition-base);
+}
+
+.contact__linkedin:hover .contact__linkedin-icon {
+  color: #fff;
 }
 
 /* ----------------------------------------------------------

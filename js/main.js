@@ -297,24 +297,31 @@
 
   // ── Video: Reduced Motion Support ──────────────────────────────────
 
-  const initAboutVideo = () => {
-    const video = document.querySelector('.about-video');
-    if (!video) return;
+  const initVideos = () => {
+    const videoConfigs = [
+      { selector: '.about-video', src: 'assets/about-bg.mp4' },
+      { selector: '.hero-video', src: 'assets/hero-bg.mp4' }
+    ];
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const handleMotion = (e) => {
-      if (e.matches) {
-        video.pause();
-        video.removeAttribute('src');
-        video.load();
-      } else {
-        if (!video.src || video.src === '') {
-          video.src = 'assets/about-bg.mp4';
+      videoConfigs.forEach(({ selector, src }) => {
+        const video = document.querySelector(selector);
+        if (!video) return;
+
+        if (e.matches) {
+          video.pause();
+          video.removeAttribute('src');
           video.load();
+        } else {
+          if (!video.src || video.src === '') {
+            video.src = src;
+            video.load();
+          }
+          video.play().catch(() => {});
         }
-        video.play().catch(() => {});
-      }
+      });
     };
 
     if (motionQuery.addEventListener) {
@@ -336,6 +343,6 @@
     initLanguageBars();
     initContactForm();
     initSmoothScroll();
-    initAboutVideo();
+    initVideos();
   });
 })();

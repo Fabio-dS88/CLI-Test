@@ -51,7 +51,9 @@
     <!-- ═══════════════════════════════════════════
          HERO
     ═══════════════════════════════════════════ -->
-    <section id="hero" class="section section--dark hero">
+    <section id="hero" class="section section--dark hero hero--video">
+      <video class="hero-video" muted loop playsinline preload="none"></video>
+      <div class="hero-video__overlay"></div>
       <div class="hero__content">
         <div class="hero__avatar" data-reveal>FdS</div>
         <h1 data-reveal>Fabio de Siena</h1>
@@ -143,7 +145,9 @@
           <!-- Umicore -->
           <div class="timeline__item" data-reveal>
             <div class="timeline__header">
-              <img class="timeline__logo" src="assets/logos/umicore.svg" alt="Umicore logo" loading="lazy">
+              <a href="https://www.umicore.com" target="_blank" rel="noopener noreferrer" class="timeline__logo-link">
+                <img class="timeline__logo" src="assets/logos/umicore.svg" alt="Umicore logo" loading="lazy">
+              </a>
               <span class="timeline__company">Umicore Battery Material</span>
             </div>
             <h3 class="timeline__role">CAPEX Investment Senior Manager Engineering</h3>
@@ -159,7 +163,9 @@
           <!-- Northvolt -->
           <div class="timeline__item" data-reveal>
             <div class="timeline__header">
-              <img class="timeline__logo" src="assets/logos/northvolt.svg" alt="Northvolt logo" loading="lazy">
+              <a href="https://www.northvolt.com" target="_blank" rel="noopener noreferrer" class="timeline__logo-link">
+                <img class="timeline__logo" src="assets/logos/northvolt.svg" alt="Northvolt logo" loading="lazy">
+              </a>
               <span class="timeline__company">Northvolt</span>
             </div>
             <h3 class="timeline__role">Blueprint Senior Design &amp; Engineering Strategy Manager</h3>
@@ -175,7 +181,9 @@
           <!-- P&G Fabric Care -->
           <div class="timeline__item" data-reveal>
             <div class="timeline__header">
-              <img class="timeline__logo" src="assets/logos/pg.svg" alt="Procter &amp; Gamble logo" loading="lazy">
+              <a href="https://www.pg.com" target="_blank" rel="noopener noreferrer" class="timeline__logo-link">
+                <img class="timeline__logo" src="assets/logos/pg.svg" alt="Procter &amp; Gamble logo" loading="lazy">
+              </a>
               <span class="timeline__company">P&amp;G — Fabric Care</span>
             </div>
             <h3 class="timeline__role">Engineering Senior Program Manager</h3>
@@ -190,7 +198,9 @@
           <!-- P&G Surface & Air Care -->
           <div class="timeline__item" data-reveal>
             <div class="timeline__header">
-              <img class="timeline__logo" src="assets/logos/pg.svg" alt="Procter &amp; Gamble logo" loading="lazy">
+              <a href="https://www.pg.com" target="_blank" rel="noopener noreferrer" class="timeline__logo-link">
+                <img class="timeline__logo" src="assets/logos/pg.svg" alt="Procter &amp; Gamble logo" loading="lazy">
+              </a>
               <span class="timeline__company">P&amp;G — Global Surface &amp; Air Care</span>
             </div>
             <h3 class="timeline__role">Engineering Senior Project Manager</h3>
@@ -205,7 +215,9 @@
           <!-- P&G Site Engineering -->
           <div class="timeline__item" data-reveal>
             <div class="timeline__header">
-              <img class="timeline__logo" src="assets/logos/pg.svg" alt="Procter &amp; Gamble logo" loading="lazy">
+              <a href="https://www.pg.com" target="_blank" rel="noopener noreferrer" class="timeline__logo-link">
+                <img class="timeline__logo" src="assets/logos/pg.svg" alt="Procter &amp; Gamble logo" loading="lazy">
+              </a>
               <span class="timeline__company">P&amp;G — Site Engineering</span>
             </div>
             <h3 class="timeline__role">Multiple Roles (Project Manager → Start Up Engineer → Process Engineer)</h3>
@@ -309,19 +321,13 @@
       <div class="container">
         <h2 data-reveal>Get in Touch</h2>
 
-        <div class="contact__info" data-reveal data-reveal-stagger>
-          <div class="contact__item">
-            <span class="contact__item__label">Email</span>
-            <a href="mailto:fabio@deSiena.it">fabio@deSiena.it</a>
-          </div>
-          <div class="contact__item">
-            <span class="contact__item__label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/fabiodesiena/" target="_blank" rel="noopener noreferrer">linkedin.com/in/fabiodesiena</a>
-          </div>
-          <div class="contact__item">
-            <span class="contact__item__label">Phone</span>
-            <a href="tel:+32483437950">+32 (0) 483 437 950</a>
-          </div>
+        <div class="contact__info" data-reveal>
+          <a href="https://www.linkedin.com/in/fabiodesiena/" target="_blank" rel="noopener noreferrer" class="contact__linkedin">
+            <svg class="contact__linkedin-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            <span>linkedin.com/in/fabiodesiena</span>
+          </a>
         </div>
 
         <form class="contact-form" action="https://formspree.io/f/xjgaqzjr" method="POST" data-reveal>
