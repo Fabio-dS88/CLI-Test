@@ -333,9 +333,37 @@
     handleMotion(motionQuery);
   };
 
+  // ── Dark Mode Toggle ────────────────────────────────────────────────
+
+  const initDarkMode = () => {
+    const btn = document.querySelector('.nav__theme');
+    if (!btn) return;
+
+    const STORAGE_KEY = 'fds-theme';
+
+    const applyTheme = (theme) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(STORAGE_KEY, theme);
+    };
+
+    // Restore saved preference, or respect OS preference
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      applyTheme(saved);
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme('dark');
+    }
+
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  };
+
   // ── Initialization ──────────────────────────────────────────────────
 
   document.addEventListener('DOMContentLoaded', () => {
+    initDarkMode();
     initNavScroll();
     initActiveSection();
     initMobileNav();
